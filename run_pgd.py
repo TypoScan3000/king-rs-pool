@@ -40,7 +40,7 @@ if __name__ == "__main__":
                                         help='Temperature Value of the RS-Pool')
     args = parser.parse_args()
 
-    # Set to seed
+    # Set seed
     set_seed(42)
 
     # Load dataset

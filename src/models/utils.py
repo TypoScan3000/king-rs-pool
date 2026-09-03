@@ -37,9 +37,9 @@ def train_function(model, optimizer, data_loader, fold, device,
                     num_epochs=100, batch_size=8, verbose=True, normalize=True):
     """
         Main training function.
-            - Takes the number fold
+            - Takes the fold number
             - Extract the data
-            - For each batch, transform the adjacency matrices as block matrix
+            - For each batch, transform the adjacency matrices into a block matrix
             - Train the model accordingly
 
     """
@@ -126,10 +126,10 @@ def test_function(model_local, data_loader, Adj_local, X_local, \
         y_local, device, num_epochs = 100, batch_size=8, verbose=True, normalize=True):
     """
         Main test function.
-            - Takes the number fold
+            - Takes the fold number
             - Extract the data
-            - For each batch, like the train function, it transform the
-              adjacency matrices as block matrix
+            - For each batch, like the train function, it transforms the
+              adjacency matrices into a block matrix
     """
     N_test = len(X_local)
     model_local.eval()
@@ -191,7 +191,7 @@ def classification_loss(num_classes):
     return loss_fn
 
 def number_of_correct_predictions(predictions, labels, num_classes):
-    """Sum of predictions with agree with labels. Predictions is given in logits."""
+    """Sum of predictions which agree with labels. Predictions is given in logits."""
     if num_classes == 2:
         return ((predictions.squeeze() > 0).float() == labels).sum()
     else:

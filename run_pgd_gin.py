@@ -32,7 +32,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument('--name_dataset', type=str, default='DD',
                                                             help='Data set')
-    parser.add_argument('--model', type=str, default='GCN', help='Model type')
+    parser.add_argument('--model', type=str, default='GIN', help='Model type')
     parser.add_argument('--hidden_dim', type=int, default=32,
                                                             help='Hidden dim')
     parser.add_argument('--pooling', type=str, default='rs-pool',
@@ -53,7 +53,7 @@ if __name__ == "__main__":
     budget = 0.3
     fold = 1
 
-    # Let's init the GCN
+    # Let's init the GIN
     model = GIN(data.input_dim, args.hidden_dim,
                 data.num_classes, device, pooling=args.pooling,
                 value_alpha=args.value_alpha).to(device)
